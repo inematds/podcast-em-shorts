@@ -26,6 +26,35 @@ python3 -m venv .venv
 .venv/bin/python pes.py exportar minha-live     # copia só os aprovados
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos e não há cobrança por uso. Tudo roda no seu computador, sem conta nem chave. Você só precisa de assinatura se quiser que o Claude Code ou o Codex conduza os passos: isso é opcional e gasta o limite do seu plano. Confira o preço no site oficial.
+
+- **🧠 IA:** Opcional: o Claude Code ou o Codex lê a skill do kit, roda os comandos e ajuda a escolher trechos e títulos. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Transcrição, busca de trechos, corte vertical, legenda, checagens e página de revisão rodam no seu computador, sem gastar assinatura.
+
+## O que vem no kit
+
+Este kit serve para transformar uma gravação longa em vídeos curtos verticais, com legenda e checagem, para você só revisar e aprovar em vez de editar tudo à mão. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Programa que faz tudo em sequência](pes/tudo.py)**: transcreve, escolhe trechos sem alertas, corta, confere os vídeos e mostra o comando para abrir a revisão.
+- **[Transcrição e correção de palavras](pes/transcrever.py)**: anota o tempo de cada palavra falada, ou lê uma transcrição pronta, e troca os nomes errados que você indicar.
+- **[Buscador de bons trechos](pes/candidatos.py)**: lista trechos de frases inteiras com nota e alertas, como começo no meio da ideia. A nota não prevê audiência.
+- **[Avaliador de gancho e título](pes/gancho.py)**: dá nota de 0 a 10 à frase de abertura e ao título e aponta o que rever em cada um.
+- **[Montagem do vídeo vertical](pes/render.py)**: acha o rosto, corta em 9:16 e põe título e legenda, com a palavra falada em destaque. Se houver webcam, a tela vai embaixo.
+- **[Checagem de imagem, som e texto](pes/quadros.py)**: confere amostras do vídeo: tela preta, som baixo, legenda no rosto e cabeça cortada. No texto, vê início, fim e duração.
+- **[Página de revisão e exportação](pes/revisao.py)**: abre os cortes no navegador para você aprovar ou pedir para refazer, e depois copia só os aprovados, com o texto falado.
+
+**O que vem junto**
+
+- **[Ficha da sua marca](marca/marca.json)**: guarda num lugar só as cores, a fonte, o tamanho da legenda, a duração e a quantidade de vídeos.
+- **[Regras de corte](regras/REGRAS.md)**: explica 32 critérios de um bom corte e quem confere cada um, com um espaço separado para as suas próprias regras.
+- **[Instruções para a sua IA](skill/podcast-em-shorts/SKILL.md)**: ensina o Claude Code ou o Codex a seguir a ordem do trabalho e a parar quando algo falha.
+- **[Exemplos prontos](exemplos)**: mostra três vídeos curtos tirados de uma live de 57 minutos, com os dados das legendas e imagens da página de revisão.
+- **[Testes do programa](tests)**: verifica se o kit funciona no seu computador, com 36 testes e pequenos vídeos de amostra.
+
 ## Comandos
 
 `doutor`, `novo`, `transcrever`, `corrigir`, `palavras`, `candidatos`, `escolher`, `gancho`, `layout`, `render`, `checar-quadros`, `checar-conteudo`, `revisao`, `regra`, `exportar`, `tudo`. Cada um tem `--help`.

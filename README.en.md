@@ -26,6 +26,35 @@ python3 -m venv .venv
 .venv/bin/python pes.py exportar minha-live     # copies only the approved clips
 ```
 
+## How much it costs
+
+The guide and the kit are free, and there is no charge for usage. Everything runs on your computer, with no account or key. You only need a subscription if you want Claude Code or Codex to run the steps for you: this is optional and uses your plan's limit. Check the price on the official website.
+
+- **🧠 AI:** Optional: Claude Code or Codex reads the kit's skill, runs the commands, and helps choose clips and titles. This uses your plan's limit.
+- **⚙️ Software, no AI:** Transcription, clip search, vertical cut, captions, checks, and the review page all run on your computer, without using your subscription.
+
+## What’s in the toolkit
+
+This kit helps you turn a long recording into short vertical videos, with captions and checks, so you only review and approve instead of editing everything by hand. Here’s what you get:
+
+**The main pieces**
+
+- **[Program that runs everything in sequence](pes/tudo.py)**: transcribes, picks clips with no warnings, cuts them, checks the videos, and shows the command to open the review.
+- **[Transcription and word correction](pes/transcrever.py)**: records the timing of each spoken word, or reads an existing transcript, and replaces the wrong names you point out.
+- **[Good clip finder](pes/candidatos.py)**: lists clips made of complete sentences with a score and warnings, such as starting in the middle of an idea. The score does not predict audience.
+- **[Hook and title evaluator](pes/gancho.py)**: scores the opening line and the title from 0 to 10 and points out what to revise in each one.
+- **[Vertical video assembly](pes/render.py)**: finds the face, cuts to 9:16 format, and adds the title and captions, with the spoken word highlighted. If there is a webcam, the screen goes below.
+- **[Image, sound, and text check](pes/quadros.py)**: checks samples of the video: black screen, low sound, captions over the face, and a cut-off head. In the text, it looks at the start, end, and duration.
+- **[Review and export page](pes/revisao.py)**: opens the clips in the browser so you can approve them or ask for a redo, and then copies only the approved ones, with the spoken text.
+
+**What comes with it**
+
+- **[Your brand sheet](marca/marca.json)**: keeps the colors, the font, the caption size, the duration, and the number of videos in one place.
+- **[Cutting rules (in Portuguese)](regras/REGRAS.md)**: explains 32 criteria for a good clip and who checks each one, with a separate space for your own rules.
+- **[Instructions for your AI (in Portuguese)](skill/podcast-em-shorts/SKILL.md)**: teaches Claude Code or Codex to follow the order of the work and to stop when something fails.
+- **[Ready-made examples](exemplos)**: shows three short videos taken from a 57-minute live stream, with the caption data and images of the review page.
+- **[Program tests](tests)**: verifies that the kit works on your computer, with 36 tests and small sample videos.
+
 ## Commands
 
 `doutor`, `novo`, `transcrever`, `corrigir`, `palavras`, `candidatos`, `escolher`, `gancho`, `layout`, `render`, `checar-quadros`, `checar-conteudo`, `revisao`, `regra`, `exportar`, `tudo`. Each has `--help`.

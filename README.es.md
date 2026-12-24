@@ -26,6 +26,35 @@ python3 -m venv .venv
 .venv/bin/python pes.py exportar minha-live     # copia solo los aprobados
 ```
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos y no se cobra por el uso. Todo se ejecuta en tu computadora, sin cuenta ni clave. Solo necesitas una suscripción si quieres que Claude Code o Codex lleve a cabo los pasos: eso es opcional y consume el límite de tu plan. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Opcional: Claude Code o Codex lee la skill del kit, ejecuta los comandos y ayuda a elegir fragmentos y títulos. Eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La transcripción, la búsqueda de fragmentos, el corte vertical, los subtítulos, las revisiones y la página de revisión se ejecutan en tu computadora, sin gastar suscripción.
+
+## Qué incluye el kit
+
+Este kit te ayuda a transformar una grabación larga en videos cortos verticales, con subtítulos y revisión, para que solo revises y apruebes en lugar de editar todo a mano. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Programa que hace todo en secuencia](pes/tudo.py)**: transcribe, elige fragmentos sin alertas, corta, revisa los videos y muestra el comando para abrir la revisión.
+- **[Transcripción y corrección de palabras](pes/transcrever.py)**: anota el tiempo de cada palabra hablada, o lee una transcripción ya hecha, y cambia los nombres equivocados que le indiques.
+- **[Buscador de buenos fragmentos](pes/candidatos.py)**: lista fragmentos de frases completas con puntaje y alertas, como un inicio en medio de la idea. El puntaje no predice la audiencia.
+- **[Evaluador de gancho y título](pes/gancho.py)**: califica de 0 a 10 la frase de apertura y el título y señala qué revisar en cada uno.
+- **[Montaje del video vertical](pes/render.py)**: encuentra el rostro, corta en 9:16 y pone título y subtítulos, con la palabra hablada resaltada. Si hay webcam, la pantalla va abajo.
+- **[Revisión de imagen, sonido y texto](pes/quadros.py)**: revisa muestras del video: pantalla negra, sonido bajo, subtítulos sobre el rostro y cabeza cortada. En el texto, mira inicio, final y duración.
+- **[Página de revisión y exportación](pes/revisao.py)**: abre los cortes en el navegador para que apruebes o pidas rehacerlos, y después copia solo los aprobados, con el texto hablado.
+
+**Lo que viene incluido**
+
+- **[Ficha de tu marca](marca/marca.json)**: guarda en un solo lugar los colores, la fuente, el tamaño de los subtítulos, la duración y la cantidad de videos.
+- **[Reglas de corte (en portugués)](regras/REGRAS.md)**: explica 32 criterios de un buen corte y quién revisa cada uno, con un espacio aparte para tus propias reglas.
+- **[Instrucciones para tu IA (en portugués)](skill/podcast-em-shorts/SKILL.md)**: enseña a Claude Code o a Codex a seguir el orden del trabajo y a detenerse cuando algo falla.
+- **[Ejemplos listos](exemplos)**: muestra tres videos cortos sacados de un live de 57 minutos, con los datos de los subtítulos e imágenes de la página de revisión.
+- **[Pruebas del programa](tests)**: verifica si el kit funciona en tu computadora, con 36 pruebas y pequeños videos de muestra.
+
 ## Comandos
 
 `doutor`, `novo`, `transcrever`, `corrigir`, `palavras`, `candidatos`, `escolher`, `gancho`, `layout`, `render`, `checar-quadros`, `checar-conteudo`, `revisao`, `regra`, `exportar`, `tudo`. Cada uno tiene `--help`.

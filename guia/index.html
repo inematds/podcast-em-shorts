@@ -106,7 +106,7 @@
   .shorts video{width:100%;aspect-ratio:9/16;display:block;background:#000}
   .shorts figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut)}
   @media(max-width:540px){pre{white-space:pre-wrap;word-break:break-word}}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 <body>
 
 <nav><div class="wrap">
@@ -146,7 +146,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>O podcast-em-shorts é um kit gratuito, em Python, que transforma uma gravação longa (podcast, live, entrevista ou aula) em vídeos curtos verticais. Ele lê a transcrição, aponta os trechos que se entendem sozinhos, corta em 9:16 com o rosto ampliado e a tela embaixo, escreve a legenda palavra a palavra e confere cada quadro. Serve para quem grava muito e não tem tempo de editar. Você precisa de um computador com Python e ffmpeg; nenhuma conta, chave ou serviço pago.</p>
 </div></section>
 
@@ -192,6 +192,57 @@
     <div class="card"><h3>Marca num arquivo só</h3><p>Cores, fonte, tamanho da legenda, duração mínima e máxima e quantos shorts por episódio ficam em <code>marca/marca.json</code>. Troque ali e tudo muda.</p></div>
     <div class="card"><h3>Sua nota vira regra</h3><p>Pediu para refazer? Transforme a nota numa regra sua (a partir da R200) com um comando, para o mesmo erro não voltar.</p></div>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos e não há cobrança por uso. Tudo roda no seu computador, sem conta nem chave. Você só precisa de assinatura se quiser que o Claude Code ou o Codex conduza os passos: isso é opcional e gasta o limite do seu plano. Confira o preço no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Opcional: o Claude Code ou o Codex lê a skill do kit, roda os comandos e ajuda a escolher trechos e títulos. Isso gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Transcrição, busca de trechos, corte vertical, legenda, checagens e página de revisão rodam no seu computador, sem gastar assinatura.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Pedir os shorts ao agente (opcional)</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Transcrever a gravação no computador</td><td data-l="Quem faz">⚙️ faster-whisper (IA local)</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo"><code>--modelo</code></td></tr>
+<tr><td data-l="Etapa">Achar os trechos que se entendem sozinhos</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Achar o rosto para montar o enquadramento</td><td data-l="Quem faz">⚙️ detector de rosto local</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+<tr><td data-l="Etapa">Cortar em 9:16 e escrever a legenda</td><td data-l="Quem faz">⚙️ programa com ffmpeg</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Checar os quadros do vídeo</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+<tr><td data-l="Etapa">Assistir e aprovar cada short</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">A opção <code>--modelo</code> vale nos comandos <code>transcrever</code> e <code>tudo</code> e fica em pes.py; um modelo maior demora mais no seu computador, mas não custa dinheiro, e com a transcrição pronta (<code>--de-json</code>) essa etapa nem usa modelo.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para transformar uma gravação longa em vídeos curtos verticais, com legenda e checagem, para você só revisar e aprovar em vez de editar tudo à mão. Para isso, você recebe tudo o que está na lista abaixo. É grátis e roda no seu computador, com Python e ffmpeg (programa de vídeo); nada é publicado sozinho.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Programa que faz tudo em sequência</strong><span>transcreve, escolhe trechos sem alertas, corta, confere os vídeos e mostra o comando para abrir a revisão.</span></div></li>
+<li><div><strong>Transcrição e correção de palavras</strong><span>anota o tempo de cada palavra falada, ou lê uma transcrição pronta, e troca os nomes errados que você indicar.</span></div></li>
+<li><div><strong>Buscador de bons trechos</strong><span>lista trechos de frases inteiras com nota e alertas, como começo no meio da ideia. A nota não prevê audiência.</span></div></li>
+<li><div><strong>Avaliador de gancho e título</strong><span>dá nota de 0 a 10 à frase de abertura e ao título e aponta o que rever em cada um.</span></div></li>
+<li><div><strong>Montagem do vídeo vertical</strong><span>acha o rosto, corta em 9:16 e põe título e legenda, com a palavra falada em destaque. Se houver webcam, a tela vai embaixo.</span></div></li>
+<li><div><strong>Checagem de imagem, som e texto</strong><span>confere amostras do vídeo: tela preta, som baixo, legenda no rosto e cabeça cortada. No texto, vê início, fim e duração.</span></div></li>
+<li><div><strong>Página de revisão e exportação</strong><span>abre os cortes no navegador para você aprovar ou pedir para refazer, e depois copia só os aprovados, com o texto falado.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha da sua marca</strong><span>guarda num lugar só as cores, a fonte, o tamanho da legenda, a duração e a quantidade de vídeos.</span></div></li>
+<li><div><strong>Regras de corte</strong><span>explica 32 critérios de um bom corte e quem confere cada um, com um espaço separado para as suas próprias regras.</span></div></li>
+<li><div><strong>Instruções para a sua IA</strong><span>ensina o Claude Code ou o Codex a seguir a ordem do trabalho e a parar quando algo falha.</span></div></li>
+<li><div><strong>Exemplos prontos</strong><span>mostra três vídeos curtos tirados de uma live de 57 minutos, com os dados das legendas e imagens da página de revisão.</span></div></li>
+<li><div><strong>Testes do programa</strong><span>verifica se o kit funciona no seu computador, com 36 testes e pequenos vídeos de amostra.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">
